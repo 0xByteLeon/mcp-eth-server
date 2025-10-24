@@ -1,0 +1,16 @@
+/target
+
+# YAML Configuration Files
+# -------------------------
+# Ignore actual configuration files (may contain secrets)
+config.yaml
+config.yml
+.config.yaml
+.config.yml
+config.local.yaml
+config.production.yaml
+config.*.local.yaml
+
+# Keep example configurations
+!config.example.yaml
+!config.testnet.yaml

@@ -1,0 +1,78 @@
+# Ethereum MCP Server Configuration
+# ==================================
+# This is an example YAML configuration file for mcp-eth-server
+# Copy this file to config.yaml and customize for your needs
+
+# Network Configuration
+# ---------------------
+rpc_url: "https://eth.llamarpc.com"
+chain_id: 1
+
+# Security
+# --------
+# ⚠️ IMPORTANT: Keep your private key secure!
+# This key is ONLY used for transaction simulation (eth_call/eth_estimateGas)
+# The server does NOT execute real transactions on-chain
+private_key: "0x0000000000000000000000000000000000000000000000000000000000000000"
+
+# Trading Parameters
+# ------------------
+default_slippage_bps: 50  # 0.5%
+
+# Contract Addresses (Ethereum Mainnet)
+# --------------------------------------
+addr_weth: "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2"
+addr_usdc: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+addr_uv2_router: "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D"
+addr_uv3_router: "0x68b3465833fb72A70ecDF485E0e4C7bD8665Fc45"
+addr_uv3_quoter: "0x61fFE014bA17989E743c5F6cB21bF9697530B21e"
+addr_chainlink_eth_usd: "0x5f4eC3Df9cbd43714FE2740f5E3616155c5b8419"
+
+# Token Addresses (Symbol -> Address Mapping)
+# --------------------------------------------
+# Add any ERC20 tokens you want to support
+# This allows using friendly symbols in API calls instead of full addresses
+token_addresses:
+  # Stablecoins
+  USDC: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"
+  USDT: "0xdAC17F958D2ee523a2206206994597C13D831ec7"
+  DAI: "0x6B175474E89094C44Da98b954EedeAC495271d0F"
+  
+  # DeFi Tokens
+  UNI: "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984"
+  LINK: "0x514910771AF9Ca656af840dff83E8264EcF986CA"
+  AAVE: "0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9"
+  COMP: "0xc00e94Cb662C3520282E6f5717214004A7f26888"
+  MKR: "0x9f8F72aA9304c8B593d555F12eF6589cC3A579A2"
+  
+  # Wrapped BTC
+  WBTC: "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599"
+  
+  # Other Popular Tokens
+  CRV: "0xD533a949740bb3306d119CC777fa900bA034cd52"
+  SNX: "0xC011a73ee8576Fb46F5E1c5751cA3B9Fe0af2a6F"
+  
+  # Add your custom tokens here!
+  # MYTOKEN: "0x..."
+  # PARTNER: "0x..."
+
+# Server Configuration
+# --------------------
+http_port: 8080  # Optional: Only needed if using HTTP transport
+
+# Usage Examples
+# --------------
+# Run with this config:
+#   cargo run config.example.yaml
+#   # or
+#   CONFIG_PATH=config.example.yaml cargo run
+#
+# API call example:
+#   {
+#     "name": "swap_tokens",
+#     "arguments": {
+#       "from_token": "USDC",  ← Use symbol from token_addresses
+#       "to_token": "DAI",
+#       "amount_in": "100"
+#     }
+#   }
